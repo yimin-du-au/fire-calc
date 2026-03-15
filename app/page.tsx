@@ -1,65 +1,98 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const calculators = [
+  {
+    title: "FIRE Calculator",
+    description:
+      "Calculate your Financial Independence number and how long until you can retire early.",
+    href: "/fire-calculator",
+  },
+  {
+    title: "Coast FIRE",
+    description:
+      "Find out how much you need saved now to stop contributing and still retire on time.",
+    href: "/coast-fire",
+  },
+  {
+    title: "Monte Carlo Simulation",
+    description:
+      "Run 1,000+ randomized scenarios using real market history to stress-test your plan.",
+    href: "/monte-carlo",
+  },
+  {
+    title: "FIRE Variants",
+    description:
+      "Compare Lean, Regular, Fat, and Barista FIRE numbers side-by-side to see which you can reach first.",
+    href: "/fire-variants",
+  },
+  {
+    title: "Historical Backtesting",
+    description:
+      "Test your retirement plan against every historical market cycle from 1928 to today.",
+    href: "/backtesting",
+  },
+  {
+    title: "Compare Scenarios",
+    description:
+      "Compare up to 3 FIRE scenarios side-by-side to see how different assumptions change your timeline.",
+    href: "/scenarios",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="space-y-16">
+      <section className="text-center space-y-4 py-12">
+        <h1 className="text-4xl md:text-5xl font-bold">
+          The FIRE calculator that doesn&apos;t suck
+        </h1>
+        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          Fast, private, no-signup financial independence calculators with real
+          Monte Carlo simulations. Everything runs in your browser.
+        </p>
+        <div className="flex justify-center gap-4 pt-4">
+          <Link
+            href="/fire-calculator"
+            className="px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Get Started
+          </Link>
+          <Link
+            href="/monte-carlo"
+            className="px-6 py-3 border border-border rounded-lg font-medium hover:bg-muted transition-colors"
           >
-            Documentation
-          </a>
+            Run Simulation
+          </Link>
         </div>
-      </main>
+      </section>
+
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {calculators.map((calc) => (
+          <Link
+            key={calc.href}
+            href={calc.href}
+            className="block p-6 rounded-xl border border-border hover:border-primary/50 hover:bg-muted/50 transition-all"
+          >
+            <h2 className="text-xl font-semibold">{calc.title}</h2>
+            <p className="text-sm text-muted-foreground mt-2">
+              {calc.description}
+            </p>
+          </Link>
+        ))}
+      </section>
+
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+        {[
+          { title: "No Signup", text: "Use instantly. No account needed." },
+          { title: "100% Private", text: "All math runs in your browser. Zero tracking." },
+          { title: "Shareable", text: "Copy your URL to share any scenario." },
+        ].map((feature) => (
+          <div key={feature.title} className="space-y-2">
+            <h3 className="font-semibold">{feature.title}</h3>
+            <p className="text-sm text-muted-foreground">{feature.text}</p>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }
